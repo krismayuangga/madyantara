@@ -1,97 +1,45 @@
-# 🏛️ MADYANTARA
+# Madyantara Ring Majapahit
 
-> Komunitas Budaya Majapahit - Melestarikan Warisan, Menghidupkan Kejayaan
+Website resmi **Madyantara Ring Majapahit**, organisasi budaya berbadan hukum di Trowulan, Mojokerto — <https://madyantara.org>
 
-![Status](https://img.shields.io/badge/Status-Coming%20Soon-gold)
-![License](https://img.shields.io/badge/License-MIT-blue)
+## Isi
 
-## 📖 Tentang
+- Halaman publik: Beranda, Tentang, Lambang & Simbol, Visi & Misi, Bidang, Struktur, Kegiatan, Kontak.
+  Konten organisasi bersumber dari Anggaran Dasar dan tersimpan di `app/content.php`.
+- Kegiatan dengan galeri foto dan komentar (tampil setelah disetujui admin).
+- Formulir kontak dan tombol WhatsApp.
+- Dashboard admin di `/admin` untuk menulis kegiatan, memoderasi komentar, dan membaca pesan.
 
-**Madyantara** adalah komunitas yang berdedikasi untuk melestarikan dan menghidupkan kembali warisan budaya Kerajaan Majapahit. Kami percaya bahwa memahami sejarah adalah kunci untuk membangun masa depan yang lebih baik.
+## Teknologi
 
-## 🌟 Fitur Website
+PHP 8.1+ tanpa framework, SQLite, GD untuk memproses foto. Berjalan di hosting Apache/LiteSpeed dengan `.htaccess`.
 
-- ✨ **Loading Screen** - Animasi loading yang elegan
-- 🎨 **Design Responsif** - Tampil sempurna di semua perangkat
-- ⏱️ **Countdown Timer** - Hitung mundur menuju peluncuran
-- 🎵 **Background Music** - Musik gamelan otentik
-- 🔤 **Aksara Jawa Toggle** - Beralih antara Latin dan Aksara Jawa
-- 🌙 **Particle Effects** - Efek kunang-kunang yang memukau
-- 🎯 **SEO Optimized** - Meta tags lengkap untuk social sharing
-
-## 📁 Struktur Folder
-
-```
-madyantara/
-├── index.html              # Halaman utama
-├── assets/
-│   ├── css/
-│   │   └── style.css       # Stylesheet utama
-│   ├── js/
-│   │   └── main.js         # JavaScript utama
-│   ├── images/             # Gambar dan ikon
-│   │   ├── hero-bg.jpg     # Background hero section
-│   │   ├── logo.png        # Logo Madyantara
-│   │   └── favicon.ico     # Favicon
-│   └── audio/              # File audio
-│       └── gamelan.mp3     # Background music
-├── README.md
-└── .gitignore
+```text
+index.php          router utama
+app/               kode aplikasi (tidak bisa diakses langsung dari web)
+  content.php      konten resmi organisasi
+  admin.php        dashboard admin
+  public/          pengendali halaman kegiatan & kontak
+  views/           tampilan
+  cli/             skrip terminal
+assets/            CSS, JS, gambar, video, audio
+uploads/           foto kegiatan (tidak di-commit)
 ```
 
-## 🚀 Cara Menjalankan
+## Menjalankan di komputer lokal
 
-1. Clone repository ini:
-   ```bash
-   git clone https://github.com/madyantara/madyantara.git
-   ```
+Butuh ekstensi `pdo_sqlite`, `gd`, `fileinfo`, dan `mbstring`.
 
-2. Buka `index.html` di browser, atau gunakan Live Server di VS Code.
+```bash
+cp app/config.sample.php app/config.php     # set 'debug' => true
+php app/cli/admin-user.php admin            # buat akun admin, password tampil sekali
+php -S 127.0.0.1:8080 index.php
+```
 
-## 🎨 Warna Theme
+## Pemasangan di server
 
-| Nama | Hex | Preview |
-|------|-----|---------|
-| Gold (Primary) | `#e6d098` | 🟨 |
-| Gold Light | `#f5e6b8` | 🟨 |
-| Gold Dark | `#c9a227` | 🟨 |
-| Red Majapahit | `#8b0000` | 🟥 |
-| Dark | `#1a1a1a` | ⬛ |
+- Buat `app/config.php` di server dengan `db_path` di **luar** folder publik.
+- Unggah kode dan aset saja. Jangan menimpa `uploads/` atau `app/config.php` milik server.
+- Reset password admin: `php app/cli/admin-user.php admin`.
 
-## ⌨️ Keyboard Shortcuts
-
-| Key | Action |
-|-----|--------|
-| `M` | Toggle musik on/off |
-| `L` | Toggle bahasa Latin/Aksara Jawa |
-
-## 📅 Roadmap
-
-- [x] Landing page Coming Soon
-- [ ] Halaman About
-- [ ] Galeri Budaya
-- [ ] Event & Kegiatan
-- [ ] Forum Komunitas
-- [ ] Blog Sejarah
-
-## 🤝 Kontribusi
-
-Kontribusi selalu diterima! Silakan buat Pull Request atau buka Issue untuk diskusi.
-
-## 📞 Kontak
-
-- 🌐 Website: [madyantara.org](https://madyantara.org)
-- 📧 Email: info@madyantara.org
-- 📷 Instagram: [@madyantara](https://instagram.com/madyantara)
-- 📘 Facebook: [Madyantara](https://facebook.com/madyantara)
-
-## 📄 Lisensi
-
-Copyright © 2025 Madyantara. All rights reserved.
-
----
-
-<p align="center">
-  <i>ꦩꦢꦾꦤ꧀ꦠꦫ</i><br>
-  <b>Madyantara - Komunitas Budaya Majapahit</b>
-</p>
+Dokumen legal internal (`assets/legal/`, berkas PDF) berisi data pribadi dan sengaja dikecualikan dari repositori.

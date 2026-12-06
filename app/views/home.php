@@ -48,7 +48,7 @@ $koma = site('komadyantara');
             <div class="stat"><dt>Didirikan</dt><dd>2022</dd><span>Trowulan, Mojokerto</span></div>
             <div class="stat"><dt>Bidang</dt><dd>9</dd><span>Ruang gerak organisasi</span></div>
             <div class="stat"><dt>Badan Hukum</dt><dd>2023</dd><span>Disahkan Kemenkumham RI</span></div>
-            <div class="stat"><dt>Warisan Dunia</dt><dd>UNESCO</dd><span>Kawasan Trowulan, 2009</span></div>
+            <div class="stat"><dt>Asas</dt><dd class="word">Pancasila</dd><span>&amp; UUD 1945</span></div>
         </dl>
     </div>
 </section>

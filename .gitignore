@@ -52,3 +52,13 @@ temp/
 # Compiled files
 *.css.map
 *.js.map
+
+# Dokumen legal internal (berisi data pribadi: NIK pengurus, NPWP) - JANGAN di-commit / upload
+assets/legal/
+*.pdf
+
+# Aplikasi PHP: konfigurasi lokal, database, dan upload tidak di-commit
+app/config.php
+storage/
+uploads/*
+!uploads/.htaccess

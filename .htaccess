@@ -1,71 +1,60 @@
-# Force HTTPS
-RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# ==========================================================================
+# Madyantara Ring Majapahit — konfigurasi Apache
+# ==========================================================================
 
-# Force www to non-www (optional - pilih salah satu)
-# RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
-# RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+Options -Indexes
+DirectoryIndex index.php
 
-# Force non-www to www (optional - pilih salah satu)
-# RewriteCond %{HTTP_HOST} !^www\. [NC]
-# RewriteRule ^(.*)$ https://www.%{HTTP_HOST}/$1 [R=301,L]
+<IfModule mod_rewrite.c>
+    RewriteEngine On
 
-# Security Headers
+    # Paksa HTTPS
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Arahkan www ke domain utama
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
+
+    # Folder internal tidak boleh diakses langsung
+    RewriteRule ^(app|storage|\.git)(/|$) - [F,L]
+    RewriteRule (^|/)\. - [F,L]
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule \.(sqlite|md|sample\.php|bak.*)$ - [F,L,NC]
+
+    # File & folder nyata dilayani langsung; sisanya ke index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
+
 <IfModule mod_headers.c>
-    # Upgrade insecure requests
-    Header always set Content-Security-Policy "upgrade-insecure-requests"
-    
-    # Strict Transport Security (HSTS)
-    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-    
-    # X-Content-Type-Options
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
     Header always set X-Content-Type-Options "nosniff"
-    
-    # X-Frame-Options
     Header always set X-Frame-Options "SAMEORIGIN"
-    
-    # X-XSS-Protection
-    Header always set X-XSS-Protection "1; mode=block"
-    
-    # Referrer Policy
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
-# Enable Compression
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
 </IfModule>
 
-# Cache Control
 <IfModule mod_expires.c>
     ExpiresActive On
-    ExpiresByType image/jpg "access plus 1 year"
-    ExpiresByType image/jpeg "access plus 1 year"
-    ExpiresByType image/gif "access plus 1 year"
     ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
     ExpiresByType image/webp "access plus 1 year"
-    ExpiresByType image/svg+xml "access plus 1 year"
-    ExpiresByType image/x-icon "access plus 1 year"
-    ExpiresByType video/mp4 "access plus 1 year"
-    ExpiresByType video/webm "access plus 1 year"
-    ExpiresByType audio/mpeg "access plus 1 year"
-    ExpiresByType text/css "access plus 1 month"
-    ExpiresByType text/javascript "access plus 1 month"
-    ExpiresByType application/javascript "access plus 1 month"
-    ExpiresByType application/pdf "access plus 1 month"
+    ExpiresByType video/mp4 "access plus 1 month"
+    ExpiresByType audio/mpeg "access plus 1 month"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
     ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 
-# Prevent directory listing
-Options -Indexes
-
-# Block access to sensitive files
-<FilesMatch "^\.">
-    Order allow,deny
-    Deny from all
-</FilesMatch>
-
-# Custom error pages (optional)
-# ErrorDocument 404 /404.html
-# ErrorDocument 500 /500.html
+# Batas unggah foto kegiatan (berlaku bila PHP berjalan sebagai modul/LSAPI)
+<IfModule lsapi_module>
+    php_value upload_max_filesize 12M
+    php_value post_max_size 64M
+    php_value max_file_uploads 30
+</IfModule>

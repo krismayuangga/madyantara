@@ -7,7 +7,6 @@
 // Configuration
 // ========================================
 const CONFIG = {
-    targetDate: new Date("2025-12-07T19:00:00").getTime(),
     particleCount: 50
 };
 
@@ -17,12 +16,6 @@ const CONFIG = {
 const DOM = {
     loader: document.getElementById('loader'),
     title: document.getElementById('title'),
-    countdown: {
-        days: document.getElementById('days'),
-        hours: document.getElementById('hours'),
-        minutes: document.getElementById('minutes'),
-        seconds: document.getElementById('seconds')
-    },
     controls: {
         sound: document.getElementById('soundToggle')
     },
@@ -34,77 +27,6 @@ const DOM = {
 // ========================================
 const state = {
     isSoundOn: false
-};
-
-// ========================================
-// Utility Functions
-// ========================================
-const utils = {
-    // Format number with leading zero
-    padZero: (num) => String(num).padStart(2, '0'),
-    
-    // Calculate time difference
-    getTimeDiff: (targetDate) => {
-        const now = new Date().getTime();
-        const diff = targetDate - now;
-        
-        if (diff <= 0) {
-            return { days: 0, hours: 0, minutes: 0, seconds: 0, isExpired: true };
-        }
-        
-        return {
-            days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-            hours: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-            minutes: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
-            seconds: Math.floor((diff % (1000 * 60)) / 1000),
-            isExpired: false
-        };
-    }
-};
-
-// ========================================
-// Countdown Timer
-// ========================================
-const countdown = {
-    interval: null,
-    
-    init() {
-        this.update();
-        this.interval = setInterval(() => this.update(), 1000);
-    },
-    
-    update() {
-        const time = utils.getTimeDiff(CONFIG.targetDate);
-        
-        if (time.isExpired) {
-            this.handleExpired();
-            return;
-        }
-        
-        // Update DOM with animation
-        this.updateNumber('days', time.days);
-        this.updateNumber('hours', utils.padZero(time.hours));
-        this.updateNumber('minutes', utils.padZero(time.minutes));
-        this.updateNumber('seconds', utils.padZero(time.seconds));
-    },
-    
-    updateNumber(element, value) {
-        const el = DOM.countdown[element];
-        if (el && el.textContent !== String(value)) {
-            el.style.transform = 'scale(1.1)';
-            el.textContent = value;
-            setTimeout(() => {
-                el.style.transform = 'scale(1)';
-            }, 150);
-        }
-    },
-    
-    handleExpired() {
-        clearInterval(this.interval);
-        Object.values(DOM.countdown).forEach(el => {
-            if (el) el.textContent = '🎉';
-        });
-    }
 };
 
 // ========================================
@@ -251,7 +173,6 @@ const app = {
         
         // Initialize all modules
         loader.init();
-        countdown.init();
         particles.init();
         audio.init();
         events.init();

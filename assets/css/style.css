@@ -170,8 +170,8 @@ p {
 }
 
 .logo {
-    width: 140px;
-    height: 140px;
+    width: 200px;
+    height: 200px;
     margin: 0 auto var(--spacing-sm);
     animation: float 3s ease-in-out infinite;
     filter: drop-shadow(0 0 20px rgba(230, 208, 152, 0.5));
@@ -188,88 +188,51 @@ p {
     50% { transform: translateY(-10px); }
 }
 
-/* Title Container with Animation */
+/* Title: MADYANTARA + Ring Majapahit */
 .title-container {
-    position: relative;
-    height: clamp(4rem, 10vw, 7rem);
     margin-bottom: var(--spacing-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.1s forwards;
 }
 
 .hero-title {
-    position: relative;
     letter-spacing: 8px;
     text-shadow: var(--shadow-text);
     margin: 0;
-    width: 100%;
-    height: 100%;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-}
-
-.hero-title .title-latin,
-.hero-title .title-aksara {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    white-space: nowrap;
-    animation-duration: 5s;
-    animation-iteration-count: infinite;
-    animation-timing-function: ease-in-out;
+    line-height: 1.1;
 }
 
 .hero-title .title-latin {
-    animation-name: titleSwapLatin;
+    display: block;
 }
 
-.hero-title .title-aksara {
-    font-size: clamp(2.2rem, 5.5vw, 4.2rem);
-    animation-name: titleSwapAksara;
-    opacity: 0;
-    line-height: 1.4;
-    padding-bottom: 5px;
+.hero-title .title-ring {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0.15em;
+    font-weight: 500;
+    letter-spacing: 0;
 }
 
-@keyframes titleSwapLatin {
-    0%, 35% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
-    40%, 45% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.95);
-    }
-    45%, 90% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(1.05);
-    }
-    95%, 100% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
+.hero-title .ring-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+    font-weight: 400;
+    color: var(--color-gold-light);
+    line-height: 0.9;
 }
 
-@keyframes titleSwapAksara {
-    0%, 35% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(1.05);
-    }
-    40%, 45% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
-    45%, 90% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
-    95%, 100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.95);
-    }
+.hero-title .ring-name {
+    font-family: var(--font-display);
+    font-size: clamp(0.95rem, 1.8vw, 1.4rem);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    padding-left: 6px;
 }
 
 .hero-subtitle {
@@ -288,64 +251,7 @@ p {
     animation: fadeInUp 1s ease 0.5s forwards;
 }
 
-/* ---------- Countdown Section ---------- */
-.countdown-wrapper {
-    margin-bottom: var(--spacing-lg);
-    opacity: 0;
-    animation: fadeInUp 1s ease 0.7s forwards;
-}
-
-.countdown-label {
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    margin-bottom: var(--spacing-sm);
-    color: var(--color-gold);
-}
-
-.countdown {
-    display: flex;
-    gap: clamp(1rem, 4vw, 2.5rem);
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.countdown-item {
-    text-align: center;
-    min-width: 80px;
-    padding: var(--spacing-sm);
-    background: rgba(230, 208, 152, 0.1);
-    border: 1px solid rgba(230, 208, 152, 0.3);
-    border-radius: 10px;
-    backdrop-filter: blur(10px);
-    transition: var(--transition-fast);
-}
-
-.countdown-item:hover {
-    background: rgba(230, 208, 152, 0.2);
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-gold);
-}
-
-.countdown-number {
-    display: block;
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 700;
-    color: var(--color-gold);
-    line-height: 1;
-}
-
-.countdown-text {
-    display: block;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-top: var(--spacing-xs);
-    opacity: 0.8;
-}
-
-/* ---------- Sound Button (Below Countdown) ---------- */
+/* ---------- Sound Button ---------- */
 .sound-container {
     margin-top: var(--spacing-md);
     opacity: 0;
@@ -710,6 +616,24 @@ p {
     visibility: hidden;
 }
 
+.loader-emblem {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: var(--spacing-sm);
+    filter: drop-shadow(0 0 18px rgba(230, 208, 152, 0.45));
+    animation: loader-spin 3s linear infinite;
+}
+
+@keyframes loader-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-emblem { animation-duration: 12s; }
+}
+
 .loader-logo {
     font-family: var(--font-display);
     font-size: 2rem;
@@ -747,30 +671,12 @@ p {
     }
     
     .logo {
-        width: 110px;
-        height: 110px;
-    }
-    
-    .title-container {
-        height: clamp(3.5rem, 12vw, 5rem);
+        width: 160px;
+        height: 160px;
     }
     
     .hero-title {
         letter-spacing: 4px;
-    }
-    
-    .hero-title .title-aksara {
-        font-size: clamp(1.8rem, 7vw, 3rem);
-        padding-bottom: 8px;
-    }
-    
-    .countdown {
-        gap: 0.75rem;
-    }
-    
-    .countdown-item {
-        min-width: 65px;
-        padding: 0.75rem;
     }
     
     .controls {
@@ -807,22 +713,8 @@ p {
 
 @media (max-width: 480px) {
     .logo {
-        width: 90px;
-        height: 90px;
-    }
-    
-    .title-container {
-        height: clamp(3rem, 14vw, 4.5rem);
-    }
-    
-    .hero-title .title-aksara {
-        font-size: clamp(1.5rem, 8vw, 2.5rem);
-        padding-bottom: 10px;
-    }
-    
-    .countdown-item {
-        min-width: 55px;
-        padding: 0.5rem;
+        width: 130px;
+        height: 130px;
     }
     
     .btn {
